@@ -1,0 +1,111 @@
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at center, #0A2472 0%, #04081F 60%, #2D0B5A 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+  gap: 12px;
+}
+
+.loading-screen.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loading-sacred {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.loading-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+}
+
+.ring-1 {
+  width: 120px; height: 120px;
+  animation: rotate-slow 6s linear infinite;
+  border-top-color: var(--gold);
+  border-right-color: transparent;
+  border-bottom-color: var(--gold);
+  border-left-color: transparent;
+}
+
+.ring-2 {
+  width: 90px; height: 90px;
+  animation: rotate-slow 4s linear infinite reverse;
+  border-color: rgba(155, 48, 255, 0.6);
+  border-top-color: transparent;
+  border-bottom-color: transparent;
+}
+
+.ring-3 {
+  width: 60px; height: 60px;
+  animation: rotate-slow 3s linear infinite;
+  border-color: rgba(212, 175, 55, 0.3);
+}
+
+.loading-center {
+  position: absolute;
+  z-index: 2;
+}
+
+.loading-symbol {
+  font-size: 2rem;
+  color: var(--gold);
+  animation: pulse-glow 1.5s ease-in-out infinite;
+}
+
+.loading-logo {
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #D4AF37, #F0D060, #D4AF37);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 2s linear infinite;
+}
+
+.loading-tagline {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 300;
+  letter-spacing: 0.2em;
+  color: rgba(212, 175, 55, 0.7);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.loading-bar {
+  width: 200px;
+  height: 2px;
+  background: rgba(212, 175, 55, 0.15);
+  border-radius: 2px;
+  margin-top: 16px;
+  overflow: hidden;
+}
+
+.loading-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #D4AF37, #F0D060, #D4AF37);
+  border-radius: 2px;
+  animation: loading-progress 2.2s ease-in-out forwards;
+}
+
+@keyframes loading-progress {
+  from { width: 0%; }
+  to { width: 100%; }
+}

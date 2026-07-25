@@ -1,0 +1,191 @@
+.numerology {
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(180deg, transparent 0%, rgba(45,11,90,0.08) 50%, transparent 100%);
+  overflow: hidden;
+}
+
+/* Floating bg numbers */
+.numerology__bg-numbers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bg-number {
+  position: absolute;
+  font-family: var(--font-heading);
+  font-size: 8rem;
+  font-weight: 900;
+  color: rgba(212,175,55,0.04);
+  animation: float linear infinite;
+}
+
+.bg-number--1 { top: 5%; left: 5%; animation-duration: 12s; }
+.bg-number--2 { top: 15%; right: 10%; animation-duration: 9s; animation-delay: -2s; font-size: 12rem; }
+.bg-number--3 { top: 50%; left: 2%; animation-duration: 14s; animation-delay: -5s; }
+.bg-number--4 { bottom: 20%; right: 5%; animation-duration: 11s; animation-delay: -3s; font-size: 10rem; }
+.bg-number--5 { bottom: 5%; left: 30%; animation-duration: 10s; animation-delay: -7s; font-size: 6rem; }
+.bg-number--6 { top: 35%; right: 30%; animation-duration: 8s; animation-delay: -1s; }
+.bg-number--7 { top: 70%; left: 20%; animation-duration: 13s; font-size: 7rem; }
+.bg-number--8 { top: 10%; left: 60%; animation-duration: 15s; animation-delay: -4s; font-size: 5rem; }
+.bg-number--9 { bottom: 30%; right: 25%; animation-duration: 10s; animation-delay: -6s; color: rgba(155,48,255,0.04); }
+
+.numerology__header {
+  margin-bottom: 60px;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.7s ease;
+}
+
+.numerology__header.animate-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.numerology__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.numerology__card {
+  padding: 40px 32px;
+  position: relative;
+  text-align: center;
+  overflow: hidden;
+  opacity: 0;
+  transform: scale(0.95) translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+.numerology__card.animate-in {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+.numerology__card:hover {
+  border-color: rgba(155,48,255,0.5);
+  box-shadow: 0 0 50px rgba(155,48,255,0.2), 0 20px 60px rgba(0,0,0,0.4);
+  transform: translateY(-10px);
+}
+
+.numerology__card-accent {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  font-family: var(--font-heading);
+  font-size: 4rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, rgba(212,175,55,0.15), rgba(155,48,255,0.15));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+  pointer-events: none;
+  transition: all 0.4s ease;
+}
+
+.numerology__card:hover .numerology__card-accent {
+  background: linear-gradient(135deg, rgba(212,175,55,0.35), rgba(155,48,255,0.35));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.numerology__icon-wrap {
+  position: relative;
+  width: 80px; height: 80px;
+  margin: 0 auto 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.numerology__icon {
+  font-size: 2.2rem;
+  position: relative;
+  z-index: 2;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.numerology__card:hover .numerology__icon {
+  transform: scale(1.2);
+}
+
+.numerology__icon-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(212,175,55,0.3);
+  animation: rotate-slow 8s linear infinite;
+  transition: border-color 0.4s ease;
+}
+
+.numerology__card:hover .numerology__icon-ring {
+  border-color: rgba(155,48,255,0.5);
+  box-shadow: 0 0 20px rgba(155,48,255,0.2);
+}
+
+.numerology__card-title {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 12px;
+  transition: color 0.3s ease;
+}
+
+[data-theme="light"] .numerology__card-title { color: #1A0A2E; }
+
+.numerology__card:hover .numerology__card-title {
+  color: var(--gold);
+}
+
+.numerology__card-desc {
+  font-size: 0.9rem;
+  font-weight: 300;
+  line-height: 1.8;
+  color: rgba(255,248,231,0.6);
+  margin-bottom: 28px;
+}
+
+[data-theme="light"] .numerology__card-desc {
+  color: rgba(26,10,46,0.6);
+}
+
+.numerology__card-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(155,48,255,0.1);
+  border: 1px solid rgba(155,48,255,0.3);
+  color: var(--purple-light);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 8px 20px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.numerology__card-btn:hover {
+  background: rgba(155,48,255,0.2);
+  box-shadow: 0 0 20px rgba(155,48,255,0.3);
+  transform: scale(1.05);
+}
+
+.btn-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--purple-light);
+  animation: pulse-glow 1.5s ease-in-out infinite;
+}
+
+@media (max-width: 768px) {
+  .numerology__grid { grid-template-columns: 1fr; }
+  .numerology__card { padding: 32px 24px; }
+}
