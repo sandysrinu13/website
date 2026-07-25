@@ -4,9 +4,9 @@ node_modules/
 .pnp.js
 
 # ─── Build Output ────────────────────────────────────────────
-dist/
-dist-ssr/
-build/
+# dist is committed for Netlify deployment
+# dist-ssr/
+# build/
 
 # ─── Vite Cache ──────────────────────────────────────────────
 .vite/
