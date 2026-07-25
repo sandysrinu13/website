@@ -1,9 +1,0 @@
-[build]
-  base    = "raadhya-consultation"
-  command = "npm run build"
-  publish = "raadhya-consultation/dist"
-
-[[redirects]]
-  from   = "/*"
-  to     = "/index.html"
-  status = 200
