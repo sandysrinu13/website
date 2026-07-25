@@ -1,6 +1,6 @@
 [build]
   base    = "raadhya-consultation"
-  command = "npm install && npm run build"
+  command = "npm install --ignore-scripts=false && npm run build"
   publish = "dist"
 
 [[redirects]]
