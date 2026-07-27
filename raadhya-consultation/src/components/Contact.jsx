@@ -134,7 +134,7 @@ const Contact = () => {
               <span className="contact__socials-label">Follow Us</span>
               <div className="contact__socials-row">
                 <a
-                  href="https://www.instagram.com/gollapudi_sandhya_?igsh=MTA4ZmNlbWY1NXRiMg=="
+                  href="https://www.instagram.com/gollapudi_sandhya_?igsh=Nm9pNXpmNHNnNWR4"
                   className="contact__social-btn contact__social-btn--insta"
                   target="_blank" rel="noopener noreferrer" aria-label="Instagram"
                 >
@@ -164,7 +164,7 @@ const Contact = () => {
                   Directions
                 </a>
                 <a
-                  href="https://youtube.com/@golapodisandhya6979"
+                  href="https://www.youtube.com/@gollapudisandya15"
                   className="contact__social-btn contact__social-btn--yt"
                   target="_blank" rel="noopener noreferrer" aria-label="YouTube"
                 >
